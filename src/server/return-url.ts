@@ -1,6 +1,6 @@
 // The finish token travels in the return link, so a link that could open someone else's app or site would hand it over.
 
-const PRIVATE_DEV_HOST = /^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(\.nip\.io)?$/;
+const PRIVATE_DEV_HOST = /^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/;
 const EXPO_GO_SCHEMES = ['exp:', 'exps:'];
 
 export function isAllowedReturnUrl(returnUrl: string, rules: { allowedReturnUrls: readonly string[]; isExpoGoAllowed: boolean }): boolean {

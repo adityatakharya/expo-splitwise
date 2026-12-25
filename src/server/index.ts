@@ -28,6 +28,15 @@ const CODE_CHALLENGE_FORMAT = /^[A-Za-z0-9_-]{43}$/;
 const CODE_VERIFIER_FORMAT = /^[A-Za-z0-9._~-]{43,128}$/;
 const FINISH_TOKEN_FORMAT = /^[A-Za-z0-9_-]{43}$/;
 
+/** The pages a user can see in the browser when a sign-in cannot go on. */
+const PAGE_TEXTS = {
+  incomplete: 'This sign-in link is incomplete. Return to the app and try again.',
+  expired: 'This sign-in link has expired. Return to the app and try again.',
+  failed: 'Sign-in could not be completed. Return to the app and try again.',
+};
+
+export type SignInPageProblem = keyof typeof PAGE_TEXTS;
+
 export type SignInServerSettings = {
   clientId: string;
   clientSecret: string;
@@ -45,6 +54,11 @@ export type SignInServerSettings = {
   getCallerId: (request: Request) => string | null | Promise<string | null>;
   timeoutMs?: number;
   fetch?: FetchLike;
+  /**
+   * Your own words, shown as plain text in the browser, such as in the language of the request's Accept-Language.
+   * English is used when left out, or when it gives no text.
+   */
+  getPageText?: (problem: SignInPageProblem, request: Request) => string;
   /** Receives failures with secrets removed. */
   onError?: (error: Error) => void | Promise<void>;
 };
@@ -94,6 +108,16 @@ export function createSplitwiseSignInServer(settings: SignInServerSettings) {
     const safe = redactedError(error, [clientSecret, ...secrets]);
     safe.message = `${context}: ${safe.message}`;
     runIgnoringFailure(() => onError(safe));
+  }
+
+  function problemPage(status: number, problem: SignInPageProblem, request: Request): Response {
+    let text: unknown;
+    try {
+      text = settings.getPageText?.(problem, request);
+    } catch (error) {
+      report('Writing the page text failed', error, [...new URL(request.url).searchParams.values()]);
+    }
+    return textReply(status, hasText(text) ? text : PAGE_TEXTS[problem]);
   }
 
   async function start(callerId: string, body: UnknownRecord): Promise<Response> {
@@ -179,7 +203,7 @@ export function createSplitwiseSignInServer(settings: SignInServerSettings) {
     const state = params.get('state');
     const code = params.get('code');
     const error = params.get('error');
-    if (!state) return textReply(400, 'This sign-in link is incomplete. Return to the app and try again.');
+    if (!state) return problemPage(400, 'incomplete', request);
     const finishToken = randomSecret();
     try {
       const stateHash = await sha256Hex(state);
@@ -188,7 +212,7 @@ export function createSplitwiseSignInServer(settings: SignInServerSettings) {
       const signIn = isApproved
         ? await store.approve({ stateHash, code, finishHash: await sha256Hex(finishToken), nowMs })
         : await store.cancel({ stateHash, nowMs });
-      if (!signIn) return textReply(400, 'This sign-in link has expired. Return to the app and try again.');
+      if (!signIn) return problemPage(400, 'expired', request);
       const returnUrl = new URL(signIn.returnUrl);
       returnUrl.searchParams.set('splitwise', isApproved ? 'approved' : error === 'access_denied' ? 'cancelled' : 'failed');
       returnUrl.searchParams.delete('finish');
@@ -196,7 +220,7 @@ export function createSplitwiseSignInServer(settings: SignInServerSettings) {
       return redirectReply(returnUrl.toString());
     } catch (failure) {
       report('The sign-in callback failed', failure, [code, state, finishToken]);
-      return textReply(500, 'Sign-in could not be completed. Return to the app and try again.');
+      return problemPage(500, 'failed', request);
     }
   }
 

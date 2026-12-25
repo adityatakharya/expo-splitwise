@@ -309,7 +309,7 @@ connection. A link that was already used gives `linked` with the current
 connection, or `closed` after `unlink()`.
 
 Optional settings: `timeoutMs` for calls to Splitwise (15 seconds) and `serverTimeoutMs` for calls to your server (30
-seconds; keep it longer than the server's own `timeoutMs`).
+seconds; keep it longer than the server's own `timeoutMs`). `fetch` replaces the app's own for both.
 
 </details>
 
@@ -403,7 +403,8 @@ fits exactly one member. Anything else is left unmatched with reason `tie` or `n
 
 `recordPayment` writes down that one person has paid another, outside the app. **It moves no money.** `createDebt` is an
 ordinary expense that one person paid and the other owes in full. Both use group 0, outside any group, unless you give
-`groupId`; the amount must be above 0 and the two people different.
+`groupId`; the amount must be above 0 and the two people different. A payment is described as "Payment" unless you give
+`description`.
 
 ```ts
 import type { SplitwiseClient } from 'expo-splitwise';
@@ -477,6 +478,7 @@ which in turn may not take a `Blob`. A file that cannot be read is refused with 
 | `isExpoGoAllowed` | Also allow Expo Go links (`exp://`) to localhost or a private network address. For a tunnel, list its exact link in `allowedReturnUrls` too. Development only |
 | `store` | A `SignInStore`. `createMemoryStore()` is for development only |
 | `getCallerId` | Your login check, from the headers only: the user's id, null when signed out, throw when it cannot be checked |
+| `getPageText` | Optional. Your own words, in any language, for the pages a user can see in the browser: `incomplete`, `expired` and `failed` |
 | `timeoutMs`, `fetch`, `onError` | Optional |
 
 A `SignInStore` has `create`, `approve`, `cancel`, `find`, `remove` and `removeExpired`. `approve` and `cancel` must be

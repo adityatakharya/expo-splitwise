@@ -51,6 +51,8 @@ export type SplitwiseLinkOptions = {
   timeoutMs?: number;
   /** How long one call to your server may take. Keep it longer than the server's own limit for Splitwise. */
   serverTimeoutMs?: number;
+  /** Used for calls to Splitwise and to your server, in place of the app's own fetch. */
+  fetch?: FetchLike;
   /** As in createSplitwiseClient. */
   onCall?: SplitwiseClientOptions['onCall'];
   /** As in createSplitwiseClient. */
@@ -152,7 +154,7 @@ export function createSplitwiseLinkWith(platform: LinkPlatform, options: Splitwi
   const signInKey = `expo-splitwise.sign-in.v1.${accountKey}`;
   const lastFinishKey = `expo-splitwise.last-finish.v1.${accountKey}`;
   const account = accountStateOf(platform, accountKey);
-  const fetchToUse = platform.fetch ?? globalFetch;
+  const fetchToUse = options.fetch ?? platform.fetch ?? globalFetch;
   const secureStorage = withStorageErrors(platform.secureStorage);
 
   /** Storage changes run one at a time, so a check and the change that follows it cannot be split. */

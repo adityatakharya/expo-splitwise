@@ -149,6 +149,12 @@ describe('payments and debts', () => {
     assert.deepEqual(requests[0]?.body, { cost: '5.00', description: 'Payment', group_id: 7, payment: true, currency_code: 'INR', date: '2030-01-02', details: 'Cash', ...TWO_PEOPLE_FIELDS });
   });
 
+  test('a payment can have its own description', async () => {
+    const { client, requests } = testClient(saved);
+    await client.expenses.recordPayment({ fromUserId: 1, toUserId: 2, amountInHundredths: 500, description: 'Pago' });
+    assert.equal(requests[0]?.body.description, 'Pago');
+  });
+
   test('a debt is an ordinary expense', async () => {
     const { client, requests } = testClient(saved);
     await client.expenses.createDebt({ owedToUserId: 1, owedByUserId: 2, amountInHundredths: 500, description: 'Taxi' });
@@ -400,6 +406,20 @@ describe('settings from the Expo part, and receipts its fetch refuses', () => {
       const error = await rejectionOf(client.expenses.update(1, { receipt }));
       assert.deepEqual([error.name, error.code, requests.length], ['SplitwiseInputError', 'badReceipt', 1]);
     });
+  });
+
+  test("an app's own fetch carries every call of the link", async () => {
+    const urls: string[] = [];
+    const phone = createLinkContext();
+    const context = createLinkContext({}, {
+      fetch: (url, init) => {
+        urls.push(url);
+        return phone.platform.fetch!(url, init);
+      },
+    });
+    assert.equal((await context.link.link()).status, 'linked');
+    assert.equal(context.requests.length, 0);
+    assert.deepEqual(urls.map((url) => new URL(url).host), ['server.example.com', 'server.example.com', 'secure.splitwise.com']);
   });
 
   test('link settings reach its client', async () => {

@@ -176,7 +176,8 @@ export function SplitScreen() {
 
   function sendNewBill(payer: SplitwiseConnection, billGroupId: number) {
     try {
-      const costInHundredths = textToHundredths(amount.trim());
+      // Many phones' number keys have a comma for the decimal point.
+      const costInHundredths = textToHundredths(amount.trim().replace(',', '.'));
       void sendBill(payer, { reference: newReference(), date: new Date().toISOString(), groupId: billGroupId, costInHundredths });
     } catch (error) {
       showError(error);

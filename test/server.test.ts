@@ -235,14 +235,15 @@ describe('requests', () => {
       'exp://10.0.0.1@evil.example',
       'exp://8.8.8.8:8081',
       'exp://172.32.0.1',
-      'exp://10.0.0.1.nip.io.evil.example',
+      'exp://10.0.0.1.nip.io',
+      'exp://10.0.0.1.evil.example',
       'exp://10.0.0.1\\@evil.example',
       'javascript:alert(1)',
       ' myapp://splitwise',
       'not a link',
     ];
     for (const returnUrl of refused) assert.equal(await codeOf(await context.start(returnUrl)), 'returnUrlNotAllowed', returnUrl);
-    const allowed = ['myapp://splitwise?a=1', 'exp://192.168.1.4:8081/--/splitwise', 'exp://localhost:8081', 'exp://10.0.0.1.nip.io', 'exp://172.16.0.9'];
+    const allowed = ['myapp://splitwise?a=1', 'exp://192.168.1.4:8081/--/splitwise', 'exp://localhost:8081', 'exp://10.0.0.1', 'exp://172.16.0.9'];
     for (const returnUrl of allowed) assert.equal((await context.start(returnUrl)).status, 200, returnUrl);
   });
 
@@ -349,5 +350,35 @@ describe('login checks and settings', () => {
       const context = createContext({}, () => json({ error }, 401));
       assert.equal((await (await context.finish(await context.approved())).json()).error.code, code);
     }
+  });
+});
+
+describe('the pages a user can see in the browser', () => {
+  test('are in English when the app gives no words', async () => {
+    const reply = await createContext().callback('?state=unknown&code=c');
+    assert.match(await reply.text(), /has expired/);
+  });
+
+  test('use the words the app gives for each problem', async () => {
+    const context = createContext({ getPageText: (problem, request) => `${problem} ${new URL(request.url).pathname}` });
+    assert.equal(await (await context.callback('')).text(), 'incomplete /callback');
+    const expired = await context.callback('?state=unknown&code=c');
+    assert.deepEqual([expired.status, await expired.text()], [400, 'expired /callback']);
+    context.store.approve = () => Promise.reject(new Error('no database'));
+    const failed = await context.callback('?state=unknown&code=c');
+    assert.deepEqual([failed.status, await failed.text()], [500, 'failed /callback']);
+  });
+
+  test('fall back to English when the words fail or are blank, without reporting the code', async () => {
+    const throwing = createContext({
+      getPageText: (_problem, request) => {
+        throw new Error(`no words for ${request.url}`);
+      },
+    });
+    const reply = await throwing.callback(`?state=unknown-state&code=${CODE}`);
+    assert.match(await reply.text(), /has expired/);
+    assert.equal(throwing.reported.length, 1);
+    assert.doesNotMatch(throwing.reported[0]!.message, new RegExp(`${CODE}|unknown-state`));
+    assert.match(await (await createContext({ getPageText: () => ' ' }).callback('')).text(), /is incomplete/);
   });
 });

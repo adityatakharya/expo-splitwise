@@ -185,6 +185,8 @@ export type NewPayment = {
   fromUserId: number;
   toUserId: number;
   amountInHundredths: number;
+  /** "Payment" when left out. */
+  description?: string;
   /** Left out or 0 for outside any group. */
   groupId?: number;
   currencyCode?: string;
@@ -221,10 +223,10 @@ export function paymentShares(payment: { fromUserId: number; toUserId: number; a
 
 export function paymentExpense(payment: NewPayment): NewExpense {
   if (!isRecord(payment)) throw new SplitwiseInputError('badShares', 'A payment is required');
-  const { amountInHundredths, groupId = 0, currencyCode, date, details } = payment;
+  const { amountInHundredths, description = 'Payment', groupId = 0, currencyCode, date, details } = payment;
   const shares = paymentShares(payment);
   return {
-    description: 'Payment',
+    description,
     isPayment: true,
     groupId,
     costInHundredths: amountInHundredths,
