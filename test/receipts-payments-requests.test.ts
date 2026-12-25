@@ -223,8 +223,8 @@ describe('client.request', () => {
     const { client, requests } = testClient(() => json({ main_data: { user_id: 1 } }));
     assert.deepEqual(await client.request({ method: 'GET', path: 'get_main_data', query: { no_expenses: true, limit: 2, skipped: undefined } }), { mainData: { userId: 1 } });
     assert.deepEqual([requests[0]?.method, requests[0]?.path, requests[0]?.query], ['GET', 'get_main_data', { no_expenses: 'true', limit: '2' }]);
-    await client.request({ method: 'POST', path: 'parse_sentence', body: { input: 'I owe Ravi 5', autosave: false } });
-    assert.deepEqual([requests[1]?.method, requests[1]?.path, requests[1]?.body], ['POST', 'parse_sentence', { input: 'I owe Ravi 5', autosave: false }]);
+    await client.request({ method: 'POST', path: 'some_action', body: { input: 'some text', isDraft: false } });
+    assert.deepEqual([requests[1]?.method, requests[1]?.path, requests[1]?.body], ['POST', 'some_action', { input: 'some text', isDraft: false }]);
     await client.request({ method: 'GET', path: 'get_user/1' });
     assert.equal(requests[2]?.path, 'get_user/1');
   });
@@ -547,7 +547,7 @@ describe('secrets in any written form', () => {
 describe('other helpers', () => {
   test('a reply that lists errors is returned when asked, other failures still throw', async () => {
     const reply = { valid: false, confidence: 0.2, error: 'Who?', expense: { group_id: 1 } };
-    const ask = (status: number) => testClient(() => json(reply, status)).client.request({ method: 'POST', path: 'parse_sentence', body: { input: 'x' }, shouldAllowErrors: true });
+    const ask = (status: number) => testClient(() => json(reply, status)).client.request({ method: 'POST', path: 'some_action', body: { input: 'x' }, shouldAllowErrors: true });
     assert.deepEqual(await ask(200), { valid: false, confidence: 0.2, error: 'Who?', expense: { groupId: 1 } });
     assert.equal((await rejectionOf(ask(500))).kind, 'down');
   });

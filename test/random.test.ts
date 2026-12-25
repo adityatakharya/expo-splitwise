@@ -111,7 +111,7 @@ const OPERATIONS: Operation[] = [
   write({ comment: { id: 3 } }, (client) => client.comments.delete(3)),
   read({ notifications: [{ id: 4, source: { id: 1 } }] }, (client) => client.notifications.list()),
   read({ anything: { a_b: [1] } }, (client) => client.request({ method: 'GET', path: 'get_main_data' })),
-  write({ anything: 1 }, (client) => client.request({ method: 'POST', path: 'parse_sentence', body: { input: 'I owe Ravi 5' } })),
+  write({ anything: 1 }, (client) => client.request({ method: 'POST', path: 'some_action', body: { input: 'some text' } })),
 ];
 
 /** sendExpense reads as well as writes, so it is checked against a mix of its replies. */

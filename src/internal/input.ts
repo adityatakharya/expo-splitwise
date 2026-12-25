@@ -53,7 +53,7 @@ export type AnyRequest = {
   /** Sent as JSON, with the field names as Splitwise writes them. POST only. */
   body?: UnknownRecord;
   /**
-   * Returns the reply even when it lists errors, for a call that explains itself in its reply, such as parse_sentence.
+   * Returns the reply even when it lists errors, for a call that explains itself in its reply.
    * Then check the reply's `error`, `errors` or `valid` yourself. Other failures still throw.
    */
   shouldAllowErrors?: boolean;

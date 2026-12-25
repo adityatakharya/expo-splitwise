@@ -503,12 +503,10 @@ declare const client: SplitwiseClient;
 
 await client.request({ method: 'GET', path: 'test' });
 await client.request({ method: 'GET', path: 'get_main_data', query: { limit: 1 } });
-// Splitwise does not document parse_sentence. With autosave true it creates an expense.
-await client.request({ method: 'POST', path: 'parse_sentence', body: { input: 'I owe Ravi 500', autosave: false }, shouldAllowErrors: true });
+await client.request({ method: 'POST', path: 'create_comment', body: { expense_id: 1001, content: 'Thanks' }, shouldAllowErrors: true });
 ```
 
-`shouldAllowErrors` returns the reply even when it lists errors, for calls such as `parse_sentence` that explain themselves
-in it. Check the reply yourself then.
+`shouldAllowErrors` returns the reply even when it lists errors. Check the reply yourself then.
 
 </details>
 
