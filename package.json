@@ -1,6 +1,6 @@
 {
   "name": "expo-splitwise",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial Splitwise SDK for Expo and React Native (iOS and Android): OAuth sign-in, groups, friends, expenses, bill splitting, receipts and payments, in TypeScript",
   "type": "module",
   "license": "MIT",

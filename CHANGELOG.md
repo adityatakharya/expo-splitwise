@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - `sendExpense` no longer adds an expense again after the user deleted it in Splitwise and its id was not saved. It returns
   `{ status: 'deleted' }`, and adds it again only with `shouldAddAgain: true`.
