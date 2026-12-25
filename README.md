@@ -48,13 +48,15 @@ and follow its "Instructions for AI agents" section.
 Run this, then follow the [quick start](#quick-start).
 
 ```sh
-npm install expo-splitwise expo-web-browser expo-secure-store expo-crypto
+npm install expo-splitwise
+npx expo install expo-web-browser expo-secure-store expo-crypto
 ```
+
+`npx expo install` picks the versions that fit your app's Expo SDK.
 
 ### Requirements
 
-You need Expo SDK 53 or later, a server, and your own user sign-in. On an Expo SDK that isn't the newest, install the
-versions of the three Expo modules listed in `node_modules/expo/bundledNativeModules.json`.
+You need Expo SDK 53 or later, a server, and your own user sign-in.
 
 ## Quick start
 
@@ -135,11 +137,15 @@ const result = await sendExpense(client, {
     date: '2030-01-02T12:00:00Z',
     groupId: 1001,
     costInHundredths: 45_000,
+    currencyCode: 'USD', // the currency of this bill
     shares: equalShares({ costInHundredths: 45_000, userIds: [1, 2], paidByUserId: 1 }),
   },
 });
 if (result.status === 'created' || result.status === 'updated') console.log(result.expenseId);
 ```
+
+**Always give `currencyCode`.** Without it, Splitwise picks the currency, which may not be the one of the bill.
+`client.currencies.list()` returns the codes.
 
 ## Errors
 
@@ -223,7 +229,7 @@ const client = createSplitwiseClient({
 
 const me = await client.users.getCurrent();
 await client.users.get(1001);
-await client.users.update(me.id, { defaultCurrency: 'USD' });
+if (me.firstName) await client.users.update(me.id, { firstName: me.firstName }); // or lastName, email, locale, defaultCurrency
 
 await client.groups.list(); // group 0, expenses outside any group, is left out
 const group = await client.groups.create({ name: 'Trip', groupType: 'trip' });
@@ -245,6 +251,7 @@ const expense = await client.expenses.create({
   description: 'Dinner',
   groupId: group.id,
   costInHundredths: 90_000,
+  currencyCode: 'USD',
   shouldSplitEqually: true, // or give `shares`
 });
 await client.expenses.get(expense.id);
@@ -356,7 +363,7 @@ console.log(signedHundredths);
 | Result | Meaning |
 |---|---|
 | `created`, `updated` | Store `expenseId` |
-| `deleted` | The saved expense was deleted in Splitwise |
+| `deleted` | The expense was deleted in Splitwise: the saved one, or one found by its reference |
 | `notVisible` | Splitwise will not show the saved expense: it was deleted, or this user can no longer see it |
 
 For `deleted` and `notVisible`, call again with `shouldAddAgain: true` only after the user agrees. When the expense is
@@ -412,10 +419,10 @@ import type { SplitwiseClient } from 'expo-splitwise';
 declare const client: SplitwiseClient;
 
 // "Ravi paid Asha back 500"
-const payment = await client.expenses.recordPayment({ fromUserId: 1002, toUserId: 1001, amountInHundredths: 50_000 });
+const payment = await client.expenses.recordPayment({ fromUserId: 1002, toUserId: 1001, amountInHundredths: 50_000, currencyCode: 'USD' });
 if (!payment.payment) console.log('Splitwise saved this as an ordinary expense');
 
-await client.expenses.createDebt({ owedToUserId: 1001, owedByUserId: 1002, amountInHundredths: 25_000, description: 'Taxi' });
+await client.expenses.createDebt({ owedToUserId: 1001, owedByUserId: 1002, amountInHundredths: 25_000, currencyCode: 'USD', description: 'Taxi' });
 ```
 
 Splitwise does not document creating a payment. The `payment` field of the returned expense shows whether it took it as
@@ -435,6 +442,7 @@ await sendExpense(client, {
     date: '2030-01-02T12:00:00Z',
     groupId: 0,
     costInHundredths: payment.amountInHundredths,
+    currencyCode: 'USD',
     shares: paymentShares(payment), // any other split is refused
   },
 });
@@ -448,7 +456,8 @@ await sendExpense(client, {
 `expenses.create`, `expenses.update` and `sendExpense` take a `receipt`, an image or a PDF. Splitwise's API
 documentation does not describe this field, so try it with a test account first. A photo may need a longer time limit.
 Splitwise judges the file by its name: its list names jpg, jpeg, gif, png, bmp, webp and pdf among others, but not the
-HEIC photos iPhones make, so convert those first. A `Blob` without a name is named after its type.
+HEIC photos iPhones make. Those are refused with `badReceipt`, so convert them first. A `Blob` without a name is named
+after its type.
 
 ```ts
 import type { SplitwiseClient } from 'expo-splitwise';
@@ -631,9 +640,9 @@ closest one), list groups, and add an equally split expense with sendExpense. If
 or no user sign-in, stop and ask me, because linking needs both.
 
 3. BUILD
-- App: install expo-web-browser, expo-secure-store and expo-crypto, in the versions listed in
-  node_modules/expo/bundledNativeModules.json. Create the link with
-  createSplitwiseLink and pass the link that opened the app to finishFromUrl.
+- App: run `npx expo install expo-web-browser expo-secure-store expo-crypto`, which picks the
+  versions that fit the app's Expo SDK. Create the link with createSplitwiseLink and pass the link
+  that opened the app to finishFromUrl.
 - Server: serve handleAction (POST) and handleCallback (GET) from createSplitwiseSignInServer, with
   getCallerId using this project's real login check. Use a persistent SignInStore;
   createMemoryStore is for development only. Examples:
@@ -646,6 +655,7 @@ or no user sign-in, stop and ask me, because linking needs both.
 - The client secret lives only in the server's environment. Never put it in the app, in an
   EXPO_PUBLIC_ variable or in git, and never ask me to paste it into this chat.
 - Amounts are whole hundredths: 12.50 is 1250.
+- Give currencyCode on every new expense and payment, from the currency the app shows.
 - Give each expense one stable, unique reference, reuse it on every retry, and save the returned
   expenseId.
 - When mayHaveBeenApplied is true, never simply repeat the call.

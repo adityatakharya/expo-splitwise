@@ -13,6 +13,9 @@ const splitwise = createSplitwiseLink({
   returnUrl: 'myapp://splitwise',
 });
 
+/** The currency of the amounts typed in this app. Without one, Splitwise picks the currency. */
+const CURRENCY_CODE = 'USD';
+
 function sentenceFor(error: unknown): string {
   if (isSplitwiseError(error, 'accessEnded', 'notLinked')) return 'Splitwise is no longer linked. Link it again.';
   if (isSplitwiseError(error, 'refused')) return error.splitwiseReason || 'Splitwise did not accept this.';
@@ -158,6 +161,7 @@ export function SplitScreen() {
           date,
           groupId: billGroupId,
           costInHundredths,
+          currencyCode: CURRENCY_CODE,
           shares: equalShares({ costInHundredths, userIds: members.map((member) => member.id), paidByUserId: payer.userId }),
         },
       });
@@ -165,6 +169,10 @@ export function SplitScreen() {
         setUnconfirmedBill(null);
         setAmount('');
         setMessage('Split sent');
+      }
+      if (result.status === 'deleted') {
+        setUnconfirmedBill(null);
+        setMessage('This split was deleted in Splitwise. Send it again to add it back.');
       }
     } catch (error) {
       if (isSplitwiseError(error) && error.mayHaveBeenApplied) setUnconfirmedBill(bill);

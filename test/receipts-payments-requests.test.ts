@@ -108,6 +108,23 @@ describe('receipt', () => {
     assert.equal(requests.length, 0);
   });
 
+  test('a HEIC photo is refused by its type or its name, before anything is sent', async () => {
+    const heicPhotos = [
+      new Blob(['x'], { type: 'image/heic' }),
+      new Blob(['x'], { type: 'image/heif' }),
+      new File(['x'], 'photo.HEIC'),
+      { ...PHOTO, type: 'image/heic' },
+      { ...PHOTO, name: 'photo.heic' },
+    ];
+    const { client, requests } = testClient(saved);
+    for (const receipt of heicPhotos) {
+      const error = await rejectionOf(client.expenses.update(90, { receipt }));
+      assert.equal(error.code, 'badReceipt');
+      assert.match(error.message, /HEIC/);
+    }
+    assert.equal(requests.length, 0);
+  });
+
   test('a write that times out is sent once and may have been applied', async () => {
     const { client, requests } = testClient(neverAnswers);
     const error = await rejectionOf(client.expenses.create({ ...EXPENSE, receipt: new Blob(['x'], { type: 'image/png' }) }, { timeoutMs: SLOW_LIMIT_MS }));

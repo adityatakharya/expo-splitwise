@@ -15,10 +15,11 @@ type ExpenseDetails = {
   /** ISO 8601. */
   date?: string;
   repeatInterval?: RepeatInterval;
+  /** A code from currencies.list, such as USD. Give it on every new expense: without it, Splitwise picks the currency. */
   currencyCode?: string;
   /** A subcategory id from categories.list. */
   categoryId?: number;
-  /** A photo or PDF of the receipt. Splitwise's API documentation does not describe this field. */
+  /** A photo or PDF of the receipt, but not a HEIC photo. Splitwise's API documentation does not describe this field. */
   receipt?: Receipt;
 };
 
@@ -43,6 +44,9 @@ export type ExpenseChanges = ExpenseDetails & {
 const REPEAT_INTERVALS: readonly string[] = ['never', 'weekly', 'fortnightly', 'monthly', 'yearly'];
 
 const RECEIPT_TYPE_PATTERN = /^(image\/|application\/pdf$)/;
+/** The photo format of iPhones, which is not among the files Splitwise accepts. */
+const HEIC_TYPE_PATTERN = /^image\/hei[cf]/i;
+const HEIC_NAME_PATTERN = /\.(heic|heif|hif)$/i;
 
 /** The file endings Splitwise accepts for the types whose name differs from their ending. */
 const ENDING_OF_TYPE: Readonly<Record<string, string | undefined>> = { 'image/jpeg': 'jpg', 'application/pdf': 'pdf' };
@@ -58,8 +62,15 @@ function fileNameOf(name: string, type: string): string {
 
 const isBlob = (value: unknown): value is Blob => typeof Blob !== 'undefined' && value instanceof Blob;
 
+function isHeic(receipt: unknown): boolean {
+  if (!isRecord(receipt) && !isBlob(receipt)) return false;
+  const { name, type } = receipt as { name?: unknown; type?: unknown };
+  return (typeof type === 'string' && HEIC_TYPE_PATTERN.test(type)) || (typeof name === 'string' && HEIC_NAME_PATTERN.test(name));
+}
+
 function checkReceipt(receipt: unknown): void {
   if (receipt === undefined) return;
+  if (isHeic(receipt)) throw new SplitwiseInputError('badReceipt', 'Splitwise does not accept HEIC photos. Convert the receipt to JPEG first');
   if (isBlob(receipt)) {
     if (receipt.size > 0 && (!receipt.type || RECEIPT_TYPE_PATTERN.test(receipt.type))) return; // a Blob often has no type
   } else if (isRecord(receipt)) {
@@ -189,6 +200,7 @@ export type NewPayment = {
   description?: string;
   /** Left out or 0 for outside any group. */
   groupId?: number;
+  /** A code from currencies.list, such as USD. Give it every time: without it, Splitwise picks the currency. */
   currencyCode?: string;
   date?: string;
   details?: string;

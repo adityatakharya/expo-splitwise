@@ -79,6 +79,20 @@ describe('sendExpense', () => {
     assert.equal(requests.at(-1)?.path, 'update_expense/5');
   });
 
+  test('an expense deleted after a send whose id was lost is reported, and added again only when asked', async () => {
+    const listed = [{ id: 3, details: REFERENCE, deleted_at: '2030-01-02T00:00:00Z' }];
+    const first = send({ listed });
+    assert.deepEqual(await first.result, { status: 'deleted' });
+    assert.ok(first.requests.every((request) => request.method === 'GET'));
+    const again = send({ listed }, { shouldAddAgain: true });
+    assert.deepEqual(await again.result, { status: 'created', expenseId: 90 });
+  });
+
+  test('a deleted expense with another reference stops nothing', async () => {
+    const listed = [{ id: 3, details: `${REFERENCE}2`, deleted_at: '2030-01-02T00:00:00Z' }];
+    assert.deepEqual(await send({ listed }).result, { status: 'created', expenseId: 90 });
+  });
+
   test('a saved id that is not an id is refused before anything is sent', async () => {
     for (const savedExpenseId of [0, -1, Number.NaN, '50' as unknown as number]) {
       const { result, requests } = send({}, { savedExpenseId });
@@ -158,7 +172,7 @@ describe('sendExpense', () => {
 describe('sendExpense after a create that got no answer', () => {
   /** Splitwise adds the expense, but its answer is lost; the expense shows up after `lateBy` waits. */
   function createLateSplitwise(lateBy: number) {
-    const rows: { id: number; date: string; group: string; details: string }[] = [];
+    const rows: { id: number; date: string; group: string; details: string; deleted_at?: string }[] = [];
     const waits: number[] = [];
     let isAnswerLost = true;
     const context = testClient(
@@ -185,6 +199,16 @@ describe('sendExpense after a create that got no answer', () => {
     assert.deepEqual(await sendExpense(late.client, { expense, reference: REFERENCE }), { status: 'updated', expenseId: 1 });
     assert.deepEqual(late.waits, [5000]);
     assert.equal(late.rows.length, 1);
+  });
+
+  test('does not bring it back when the user deleted it before the retry', async () => {
+    for (const lateBy of [0, 1]) {
+      const late = createLateSplitwise(lateBy);
+      await rejectionOf(sendExpense(late.client, { expense, reference: REFERENCE }));
+      late.rows[0]!.deleted_at = '2030-01-02T13:00:00Z';
+      assert.deepEqual(await sendExpense(late.client, { expense, reference: REFERENCE }), { status: 'deleted' });
+      assert.equal(late.rows.length, 1);
+    }
   });
 
   test('finds it although the app moved the date and the group', async () => {

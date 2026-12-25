@@ -21,7 +21,7 @@ export type SendExpenseInput = {
   reference: string;
   /** The Splitwise id you saved after an earlier send. */
   savedExpenseId?: number | null | undefined;
-  /** Add the expense again when the saved one is deleted or not visible. */
+  /** Add the expense again when the earlier one is deleted or not visible. */
   shouldAddAgain?: boolean;
   signal?: AbortSignal | undefined;
   /** The time limit for the create or update only, such as a longer one for a receipt. */
@@ -56,6 +56,7 @@ function notesWithReference(details: string | undefined, reference: string): str
 }
 
 async function findByReference(client: SplitwiseClient, search: { groupId: number; dates: Iterable<string>; reference: string }, signal: AbortSignal | undefined) {
+  let hasDeletedMatch = false;
   // The whole account is searched as well, because the group may have been changed in the app since the first attempt.
   const places = search.groupId ? [{ groupId: search.groupId }, {}] : [{}];
   for (const date of search.dates) {
@@ -67,11 +68,14 @@ async function findByReference(client: SplitwiseClient, search: { groupId: numbe
     for (const place of places) {
       for await (const found of client.expenses.listAll({ ...place, ...period }, { signal })) {
         // A whole line, so that the reference order-1 is never found inside order-12.
-        if (!found.deletedAt && typeof found.details === 'string' && found.details.split(/\r?\n/).includes(search.reference)) return found.id;
+        if (typeof found.details !== 'string' || !found.details.split(/\r?\n/).includes(search.reference)) continue;
+        if (!found.deletedAt) return { liveId: found.id, hasDeletedMatch };
+        // The search goes on, because the expense may have been added again after this one was deleted.
+        hasDeletedMatch = true;
       }
     }
   }
-  return null;
+  return { liveId: null, hasDeletedMatch };
 }
 
 /** Whether an expense saved earlier can still be updated. */
@@ -101,16 +105,18 @@ async function createOrUpdate(client: SplitwiseClient, input: SendExpenseInput, 
   const { earlierSends } = sendStateOf(client);
   const earlier = earlierSends.get(reference);
   const search = { groupId: expense.groupId ?? 0, dates: new Set([expense.date, ...(earlier?.dates ?? [])]), reference };
-  let foundId = await findByReference(client, search, signal);
-  if (foundId === null && earlier?.isUncertain) {
+  let found = await findByReference(client, search, signal);
+  if (found.liveId === null && earlier?.isUncertain) {
     await waitUnlessCancelled(clientDetails.get(client)?.sleep ?? defaultSleep, LATE_CREATE_WAIT_MS, signal);
-    foundId = await findByReference(client, search, signal);
+    found = await findByReference(client, search, signal);
   }
-  if (foundId !== null) {
-    await client.expenses.update(foundId, expense, writeOptions);
+  if (found.liveId !== null) {
+    await client.expenses.update(found.liveId, expense, writeOptions);
     earlierSends.set(reference, { dates: search.dates, isUncertain: false });
-    return { status: 'updated', expenseId: foundId };
+    return { status: 'updated', expenseId: found.liveId };
   }
+  // The user deleted what an earlier attempt added, so adding it again is for them to decide.
+  if (found.hasDeletedMatch && !shouldAddAgain) return { status: 'deleted' };
   try {
     const created = await client.expenses.create(expense, writeOptions);
     earlierSends.set(reference, { dates: search.dates, isUncertain: false });
@@ -124,6 +130,7 @@ async function createOrUpdate(client: SplitwiseClient, input: SendExpenseInput, 
 /**
  * Creates the expense, or updates the one an earlier attempt made. The reference becomes the last line of the notes.
  * When the attempt just before got no answer, it waits a few seconds and looks again before creating.
+ * An expense that was deleted in Splitwise is added again only with `shouldAddAgain`.
  *
  * Limits, because Splitwise has no way to say "add this only once": a create that Splitwise finishes after that second
  * look is added twice; earlier attempts are remembered per client, until the app restarts; two phones sending at the same moment need a lock in your own app; until the id is saved, an
