@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 616" role="img" aria-label="Sign-in steps">
+  <rect width="960" height="616" rx="20" fill="#17162B"/>
+  <path d="M150 78V592" stroke="#45436A" stroke-width="2" stroke-dasharray="4 7"/>
+  <rect x="60" y="28" width="180" height="50" rx="12" fill="#5B5BD6"/>
+  <text x="150" y="60" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#fff">Your app</text>
+  <path d="M480 78V592" stroke="#45436A" stroke-width="2" stroke-dasharray="4 7"/>
+  <rect x="390" y="28" width="180" height="50" rx="12" fill="#C9573A"/>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#fff">Your server</text>
+  <path d="M810 78V592" stroke="#45436A" stroke-width="2" stroke-dasharray="4 7"/>
+  <rect x="720" y="28" width="180" height="50" rx="12" fill="#6B6A85"/>
+  <text x="810" y="60" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#fff">Splitwise</text>
+  <path d="M154 136H468" stroke="#9A98BD" stroke-width="2.5"/><path d="M476 136l-12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="126" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Start, with hashed verifier</text>
+  <path d="M476 190H162" stroke="#9A98BD" stroke-width="2.5"/><path d="M154 190l12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="180" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Sign-in address</text>
+  <path d="M154 244H798" stroke="#9A98BD" stroke-width="2.5"/><path d="M806 244l-12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="234" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">User approves in the browser</text>
+  <path d="M806 298H492" stroke="#9A98BD" stroke-width="2.5"/><path d="M484 298l12 -6v12z" fill="#9A98BD"/>
+  <text x="645" y="288" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Code</text>
+  <path d="M476 352H162" stroke="#9A98BD" stroke-width="2.5"/><path d="M154 352l12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="342" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Finish token, by return link</text>
+  <path d="M154 406H468" stroke="#9A98BD" stroke-width="2.5"/><path d="M476 406l-12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="396" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Finish token and verifier</text>
+  <path d="M484 460H798" stroke="#9A98BD" stroke-width="2.5"/><path d="M806 460l-12 -6v12z" fill="#9A98BD"/>
+  <text x="645" y="450" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Code and client secret</text>
+  <path d="M806 514H492" stroke="#9A98BD" stroke-width="2.5"/><path d="M484 514l12 -6v12z" fill="#9A98BD"/>
+  <text x="645" y="504" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Access token</text>
+  <path d="M476 568H162" stroke="#9A98BD" stroke-width="2.5"/><path d="M154 568l12 -6v12z" fill="#9A98BD"/>
+  <text x="315" y="558" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#F5F4FF">Access token, no copy kept</text>
+</svg>

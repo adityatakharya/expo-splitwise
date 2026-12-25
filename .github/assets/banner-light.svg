@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="expo-splitwise">
+  <defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F3FF"/><stop offset="1" stop-color="#FFF3EC"/></linearGradient></defs>
+  <rect width="1280" height="320" rx="24" fill="url(#background)"/>
+  <text x="80" y="150" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="-2" fill="#1B1A3A">expo-splitwise</text>
+  <text x="83" y="198" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" fill="#5A5876">Bill splitting for Expo and React Native</text>
+  <text x="83" y="240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#5A5876">Unofficial SDK · iOS and Android · TypeScript</text>
+  <path d="M780 56 H948 V256 L934 264 L920 256 L906 264 L892 256 L878 264 L864 256 L850 264 L836 256 L822 264 L808 256 L794 264 L780 256 Z" fill="#FFFFFF" stroke="#DAD8EC" stroke-width="2" stroke-linejoin="round"/>
+  <g stroke="#D5D3E8" stroke-width="8" stroke-linecap="round"><path d="M804 88h70M804 116h48M804 144h60"/><path d="M906 88h18M906 116h18M906 144h18"/></g>
+  <path d="M804 176h120" stroke="#D5D3E8" stroke-width="2" stroke-dasharray="5 6"/>
+  <text x="864" y="222" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="800" fill="#1B1A3A">10.00</text>
+  <path d="M948 160 C 990 160, 990 76, 1032 76" fill="none" stroke="#5B5BD6" stroke-width="3"/>
+  <rect x="1032" y="44" width="150" height="64" rx="14" fill="#5B5BD6"/>
+  <circle cx="1064" cy="69" r="7" fill="#fff"/><path d="M1051 90 a13 11 0 0 1 26 0 z" fill="#fff"/>
+  <text x="1092" y="85" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.34</text>
+  <path d="M948 160 C 990 160, 990 160, 1032 160" fill="none" stroke="#E5734F" stroke-width="3"/>
+  <rect x="1032" y="128" width="150" height="64" rx="14" fill="#E5734F"/>
+  <circle cx="1064" cy="153" r="7" fill="#fff"/><path d="M1051 174 a13 11 0 0 1 26 0 z" fill="#fff"/>
+  <text x="1092" y="169" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.33</text>
+  <path d="M948 160 C 990 160, 990 244, 1032 244" fill="none" stroke="#D99A1C" stroke-width="3"/>
+  <rect x="1032" y="212" width="150" height="64" rx="14" fill="#D99A1C"/>
+  <circle cx="1064" cy="237" r="7" fill="#fff"/><path d="M1051 258 a13 11 0 0 1 26 0 z" fill="#fff"/>
+  <text x="1092" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.33</text>
+</svg>
