@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/adityatakharya/expo-splitwise/main/.github/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/adityatakharya/expo-splitwise/main/.github/assets/banner-light.svg">
-  <img src="https://raw.githubusercontent.com/adityatakharya/expo-splitwise/main/.github/assets/banner-light.svg" alt="expo-splitwise: one bill of 10.00 split into shares of 3.34, 3.33 and 3.33" width="100%">
+  <img src="https://raw.githubusercontent.com/adityatakharya/expo-splitwise/main/.github/assets/banner-light.svg" alt="expo-splitwise: an app links Splitwise, and a bill of 10.00 is sent there as shares of 3.34, 3.33 and 3.33" width="100%">
 </picture>
 
 **Add Splitwise to your Expo app: sign-in, groups, expenses and bill splitting.**

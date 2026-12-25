@@ -1,23 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="expo-splitwise">
-  <defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17162B"/><stop offset="1" stop-color="#2A1D24"/></linearGradient></defs>
-  <rect width="1280" height="320" rx="24" fill="url(#background)"/>
-  <text x="80" y="150" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="-2" fill="#F5F4FF">expo-splitwise</text>
-  <text x="83" y="198" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" fill="#B3B0CC">Bill splitting for Expo and React Native</text>
-  <text x="83" y="240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#B3B0CC">Unofficial SDK · iOS and Android · TypeScript</text>
-  <path d="M780 56 H948 V256 L934 264 L920 256 L906 264 L892 256 L878 264 L864 256 L850 264 L836 256 L822 264 L808 256 L794 264 L780 256 Z" fill="#242340" stroke="#3D3B60" stroke-width="2" stroke-linejoin="round"/>
-  <g stroke="#4A4870" stroke-width="8" stroke-linecap="round"><path d="M804 88h70M804 116h48M804 144h60"/><path d="M906 88h18M906 116h18M906 144h18"/></g>
-  <path d="M804 176h120" stroke="#4A4870" stroke-width="2" stroke-dasharray="5 6"/>
-  <text x="864" y="222" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="800" fill="#F5F4FF">10.00</text>
-  <path d="M948 160 C 990 160, 990 76, 1032 76" fill="none" stroke="#5B5BD6" stroke-width="3"/>
-  <rect x="1032" y="44" width="150" height="64" rx="14" fill="#5B5BD6"/>
-  <circle cx="1064" cy="69" r="7" fill="#fff"/><path d="M1051 90 a13 11 0 0 1 26 0 z" fill="#fff"/>
-  <text x="1092" y="85" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.34</text>
-  <path d="M948 160 C 990 160, 990 160, 1032 160" fill="none" stroke="#E5734F" stroke-width="3"/>
-  <rect x="1032" y="128" width="150" height="64" rx="14" fill="#E5734F"/>
-  <circle cx="1064" cy="153" r="7" fill="#fff"/><path d="M1051 174 a13 11 0 0 1 26 0 z" fill="#fff"/>
-  <text x="1092" y="169" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.33</text>
-  <path d="M948 160 C 990 160, 990 244, 1032 244" fill="none" stroke="#D99A1C" stroke-width="3"/>
-  <rect x="1032" y="212" width="150" height="64" rx="14" fill="#D99A1C"/>
-  <circle cx="1064" cy="237" r="7" fill="#fff"/><path d="M1051 258 a13 11 0 0 1 26 0 z" fill="#fff"/>
-  <text x="1092" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">3.33</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="expo-splitwise: an app links Splitwise, and a bill of 10.00 is sent there as shares of 3.34, 3.33 and 3.33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-rendering="geometricPrecision" style="font-variant-numeric:tabular-nums">
+<style>
+.before,.finger,.ring{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.panel,.link,.after,.before,.button,.finger,.ring,.sent,.added{animation:4.8s ease-in-out infinite}
+.panel{animation-name:panel}.link{animation-name:link;transform-origin:660px 183px}
+.after{animation-name:after}.before{animation-name:before}
+.button{animation-name:button;transform-origin:548px 305px}
+.finger{animation-name:finger}.ring{animation-name:ring;transform-origin:624px 314px}
+.added{animation-name:added}
+@keyframes finger{0.0%{opacity:0;transform:translate(22px,34px);animation-timing-function:cubic-bezier(.16,1,.3,1)}8.33%{opacity:.9;transform:none}12.08%{opacity:.9;transform:none}16.67%{opacity:0;transform:none}100%{opacity:0;transform:none}}@keyframes ring{0.0%{opacity:0;transform:scale(.4)}10.42%{opacity:.5;transform:scale(.4);animation-timing-function:cubic-bezier(.16,1,.3,1)}20.83%{opacity:0;transform:scale(2.2)}100%{opacity:0;transform:scale(2.2)}}@keyframes button{0.0%{transform:none}7.92%{transform:none}10.42%{transform:scale(.965);animation-timing-function:cubic-bezier(.16,1,.3,1)}16.67%{transform:none}100%{transform:none}}@keyframes before{0.0%{opacity:1}10.83%{opacity:1}13.75%{opacity:0}83.33%{opacity:0}88.54%{opacity:1}100%{opacity:1}}@keyframes after{0.0%{opacity:0}11.46%{opacity:0}15.62%{opacity:1}81.25%{opacity:1}86.46%{opacity:0}100%{opacity:0}}@keyframes panel{0.0%{transform:translateX(30px);opacity:.55}11.46%{transform:translateX(30px);opacity:.55;animation-timing-function:cubic-bezier(.16,1,.3,1)}27.08%{transform:none;opacity:1}84.38%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.45,0,.15,1)}94.79%{transform:translateX(30px);opacity:.55}100%{transform:translateX(30px);opacity:.55}}@keyframes link{0.0%{transform:scaleX(0)}14.58%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}26.04%{transform:none}79.17%{transform:none;animation-timing-function:cubic-bezier(.45,0,.15,1)}86.46%{transform:scaleX(0)}100%{transform:scaleX(0)}}@keyframes added{0.0%{opacity:0;transform:translateY(6px)}36.46%{opacity:0;transform:translateY(6px);animation-timing-function:cubic-bezier(.16,1,.3,1)}44.79%{opacity:1;transform:none}79.17%{opacity:1;transform:none}83.33%{opacity:0;transform:none}100%{opacity:0;transform:none}}
+@keyframes sent1{0.0%{transform:translateX(-280px);opacity:1}20.83%{transform:translateX(-280px);opacity:1;animation-timing-function:cubic-bezier(.45,0,.15,1)}37.5%{transform:none;opacity:1}79.17%{transform:none;opacity:1;animation-timing-function:linear}84.38%{transform:none;opacity:0;animation-timing-function:step-end}99.58%{transform:translateX(-280px);opacity:0;animation-timing-function:step-end}100%{transform:translateX(-280px);opacity:0}}.sent1{animation-name:sent1}@keyframes sent2{0.0%{transform:translateX(-280px);opacity:1}22.71%{transform:translateX(-280px);opacity:1;animation-timing-function:cubic-bezier(.45,0,.15,1)}39.38%{transform:none;opacity:1}79.17%{transform:none;opacity:1;animation-timing-function:linear}84.38%{transform:none;opacity:0;animation-timing-function:step-end}99.58%{transform:translateX(-280px);opacity:0;animation-timing-function:step-end}100%{transform:translateX(-280px);opacity:0}}.sent2{animation-name:sent2}@keyframes sent3{0.0%{transform:translateX(-280px);opacity:1}24.58%{transform:translateX(-280px);opacity:1;animation-timing-function:cubic-bezier(.45,0,.15,1)}41.25%{transform:none;opacity:1}79.17%{transform:none;opacity:1;animation-timing-function:linear}84.38%{transform:none;opacity:0;animation-timing-function:step-end}99.58%{transform:translateX(-280px);opacity:0;animation-timing-function:step-end}100%{transform:translateX(-280px);opacity:0}}.sent3{animation-name:sent3}
+}
+</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17162B"/><stop offset="1" stop-color="#2A1D24"/></linearGradient></defs>
+<rect width="1000" height="400" rx="20" fill="url(#background)"/>
+<text x="44" y="178" font-size="44" font-weight="800" letter-spacing="-1.3" fill="#F5F4FF">expo-splitwise</text>
+<text x="46" y="218" font-size="21" fill="#B3B0CC">Bill splitting for Expo<tspan x="46" dy="28">and React Native</tspan></text>
+<text x="46" y="286" font-size="14.5" fill="#B3B0CC">Unofficial SDK · iOS and Android · TypeScript</text>
+<path d="M664 183h76" stroke="#5E5B8A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+<rect class="link" x="655" y="178" width="66" height="10" fill="#5B5BD6"/>
+<rect x="436" y="20" width="224" height="360" rx="30" fill="#242340" stroke="#3D3B60" stroke-width="2"/>
+<text x="454" y="58" font-size="15" font-weight="600" fill="#B3B0CC">Your app</text>
+<text x="454" y="96" font-size="20" font-weight="700" fill="#F5F4FF">Bill</text>
+<text x="642" y="96" font-size="22" font-weight="800" text-anchor="end" fill="#F5F4FF">10.00</text>
+<rect x="454" y="112" width="188" height="42" rx="12" fill="#5B5BD6"/><circle cx="476" cy="128" r="5.5" fill="#fff"/><path d="M466 144a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="496" y="139" font-size="16" font-weight="600" fill="#fff">You</text><text x="630" y="139" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.34</text><rect x="454" y="162" width="188" height="42" rx="12" fill="#E5734F"/><circle cx="476" cy="178" r="5.5" fill="#fff"/><path d="M466 194a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="496" y="189" font-size="16" font-weight="600" fill="#fff">Asha</text><text x="630" y="189" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.33</text><rect x="454" y="212" width="188" height="42" rx="12" fill="#BD8110"/><circle cx="476" cy="228" r="5.5" fill="#fff"/><path d="M466 244a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="496" y="239" font-size="16" font-weight="600" fill="#fff">Ravi</text><text x="630" y="239" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.33</text>
+<g class="button"><rect x="454" y="282" width="188" height="46" rx="14" fill="#5B5BD6"/>
+<g class="after"><rect x="454" y="282" width="188" height="46" rx="14" fill="#2C9C69"/><path d="M509 305l6 6 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="535" y="311" font-size="17" font-weight="700" fill="#fff">Linked</text></g>
+<text class="before" x="548" y="311" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">Link Splitwise</text></g>
+<rect x="513" y="360" width="70" height="4" rx="2" fill="#3D3B60"/>
+<g class="panel"><rect x="716" y="52" width="224" height="272" rx="24" fill="#242340" stroke="#3D3B60" stroke-width="2"/>
+<text x="734" y="90" font-size="20" font-weight="700" fill="#F5F4FF">Splitwise</text><rect x="734" y="112" width="188" height="42" rx="12" fill="#2F2E50"/><rect x="734" y="162" width="188" height="42" rx="12" fill="#2F2E50"/><rect x="734" y="212" width="188" height="42" rx="12" fill="#2F2E50"/></g>
+<g class="added"><circle cx="745" cy="290" r="10" fill="#2C9C69"/><path d="M740.5 290l3.2 3.3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="763" y="296" font-size="16" font-weight="600" fill="#F5F4FF">Bill added</text></g>
+<g class="sent sent1"><rect x="734" y="112" width="188" height="42" rx="12" fill="#5B5BD6"/><circle cx="756" cy="128" r="5.5" fill="#fff"/><path d="M746 144a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="776" y="139" font-size="16" font-weight="600" fill="#fff">You</text><text x="910" y="139" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.34</text></g><g class="sent sent2"><rect x="734" y="162" width="188" height="42" rx="12" fill="#E5734F"/><circle cx="756" cy="178" r="5.5" fill="#fff"/><path d="M746 194a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="776" y="189" font-size="16" font-weight="600" fill="#fff">Asha</text><text x="910" y="189" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.33</text></g><g class="sent sent3"><rect x="734" y="212" width="188" height="42" rx="12" fill="#BD8110"/><circle cx="756" cy="228" r="5.5" fill="#fff"/><path d="M746 244a10 8.5 0 0 1 20 0z" fill="#fff"/><text x="776" y="239" font-size="16" font-weight="600" fill="#fff">Ravi</text><text x="910" y="239" font-size="17" font-weight="700" text-anchor="end" fill="#fff">3.33</text></g>
+<circle class="ring" cx="624" cy="314" r="16" fill="none" stroke="#fff" stroke-width="3"/>
+<circle class="finger" cx="624" cy="314" r="13" fill="#F5F4FF" fill-opacity=".35" stroke="#fff" stroke-width="2"/>
 </svg>
