@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "paths": {
+      "expo-splitwise": ["./src/index.ts"],
+      "expo-splitwise/expo": ["./src/expo/index.ts"],
+      "expo-splitwise/server": ["./src/server/index.ts"]
+    }
+  },
+  "include": ["examples"]
+}
