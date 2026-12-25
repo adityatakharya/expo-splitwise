@@ -28,7 +28,7 @@
     "split-bill",
     "bill-splitting",
     "group-expenses",
-    "supabase"
+    "react-native-sdk"
   ],
   "sideEffects": false,
   "engines": {
